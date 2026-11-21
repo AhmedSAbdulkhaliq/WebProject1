@@ -1,0 +1,97 @@
+:root {
+  --brand-navy: #0A192F;
+  --brand-navy-soft: #112240;
+  --brand-electric: #2563EB;
+  --brand-emerald: #10B981;
+  --surface-canvas: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-muted: #475569;
+  --border-hairline: #E2E8F0;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --shadow-card: 0 4px 16px rgba(10, 25, 47, 0.06);
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: 'DM Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+html[dir="rtl"] body {
+  font-family: 'Cairo', 'DM Sans', system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+  font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.utility-bar,
+.hero-navy,
+.footer-navy {
+  background-color: var(--brand-navy);
+}
+
+.text-navy { color: var(--brand-navy); }
+.text-emerald { color: var(--brand-emerald); }
+.bg-emerald { background-color: var(--brand-emerald); }
+
+.btn-navy {
+  background-color: var(--brand-navy);
+  color: #FFFFFF;
+  border: 1px solid var(--brand-navy);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-navy:hover {
+  background-color: var(--brand-electric);
+  border-color: var(--brand-electric);
+  color: #FFFFFF;
+}
+
+.product-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.product-card img {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(248, 250, 252, 0.85);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+.page-loader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

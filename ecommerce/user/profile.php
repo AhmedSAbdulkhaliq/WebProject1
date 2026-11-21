@@ -1,0 +1,76 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/auth.php';
+
+$pdo = getPDO();
+$user = requireLogin($pdo);
+$isCustomerLayout = true;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifyCsrfOrFail();
+    if (isset($_POST['save_profile'])) {
+        $name = trim((string)($_POST['full_name'] ?? ''));
+        $phone = trim((string)($_POST['phone'] ?? ''));
+        if (mb_strlen($name) >= 2) {
+            $pdo->prepare('UPDATE users SET full_name = ?, phone = ? WHERE id = ?')->execute([$name, $phone ?: null, $user['id']]);
+            setFlash('success', 'Profile updated.');
+            redirect('user/profile.php');
+        }
+    } elseif (isset($_POST['change_password'])) {
+        $current = (string)($_POST['current_password'] ?? '');
+        $next = (string)($_POST['new_password'] ?? '');
+        $confirm = (string)($_POST['confirm_password'] ?? '');
+        $stmt = $pdo->prepare('SELECT password_hash FROM users WHERE id = ?');
+        $stmt->execute([$user['id']]);
+        $row = $stmt->fetch();
+        if (!$row || !password_verify($current, $row['password_hash'])) {
+            setFlash('danger', 'Current password is incorrect.');
+        } elseif (strlen($next) < 8 || $next !== $confirm) {
+            setFlash('danger', 'New password must be at least 8 characters and match confirmation.');
+        } else {
+            $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($next, PASSWORD_DEFAULT), $user['id']]);
+            setFlash('success', 'Password changed successfully.');
+        }
+        redirect('user/profile.php');
+    }
+}
+
+$pageTitle = t('profile');
+require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/navbar.php';
+?>
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-3"><?php require __DIR__ . '/../includes/sidebar.php'; ?></div>
+    <div class="col-lg-9">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <form method="post" class="bg-white border rounded-4 p-4">
+            <?= csrfField() ?>
+            <input type="hidden" name="save_profile" value="1">
+            <h1 class="h5 fw-bold text-navy mb-3"><?= e(t('profile')) ?></h1>
+            <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('full_name')) ?></label><input type="text" name="full_name" class="form-control" value="<?= e($user['full_name']) ?>" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('email')) ?></label><input type="email" class="form-control" value="<?= e($user['email']) ?>" disabled></div>
+            <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('phone')) ?></label><input type="tel" name="phone" class="form-control" value="<?= e($user['phone']) ?>"></div>
+            <button type="submit" class="btn btn-navy"><?= e(t('save_changes')) ?></button>
+          </form>
+        </div>
+        <div class="col-md-6">
+          <form method="post" class="bg-white border rounded-4 p-4">
+            <?= csrfField() ?>
+            <input type="hidden" name="change_password" value="1">
+            <h2 class="h5 fw-bold text-navy mb-3">Change Password</h2>
+            <div class="mb-3"><label class="form-label small fw-semibold">Current Password</label><input type="password" name="current_password" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold">New Password</label><input type="password" name="new_password" class="form-control" minlength="8" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('confirm_password')) ?></label><input type="password" name="confirm_password" class="form-control" minlength="8" required></div>
+            <button type="submit" class="btn btn-navy">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

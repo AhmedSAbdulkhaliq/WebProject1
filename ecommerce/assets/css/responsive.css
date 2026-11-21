@@ -1,0 +1,46 @@
+/* Responsive Refinements: 320px to 1920px+ */
+html, body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+.btn, .form-control, .form-select {
+  min-height: 44px;
+}
+
+@media (max-width: 767.98px) {
+  .table-responsive-stack thead {
+    display: none;
+  }
+  .table-responsive-stack tr {
+    display: block;
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0.75rem 0;
+  }
+  .table-responsive-stack td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0;
+    border: 0;
+  }
+  .table-responsive-stack td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

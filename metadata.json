@@ -1,0 +1,6 @@
+{
+  "name": "Vespera Commerce — Full-Stack E-Commerce Store & PHP/MySQL Suite",
+  "description": "Modern bilingual (EN/AR) commercial e-commerce platform with role-based auth, COD checkout, admin & customer dashboards, and complete Native PHP + MySQL + Bootstrap 5 source.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
