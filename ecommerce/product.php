@@ -46,21 +46,21 @@ require_once __DIR__ . '/includes/navbar.php';
 <section class="container py-5">
   <div class="row g-5 align-items-start">
     <div class="col-lg-7">
-      <div class="rounded-4 overflow-hidden border bg-white">
+      <div class="rounded-4 overflow-hidden surface-card shadow-lg">
         <img src="<?= BASE_URL ?>/<?= e($product['image_url']) ?>" alt="<?= e(localizedField($product, 'name')) ?>" class="w-100 object-fit-cover" style="aspect-ratio:4/3;">
       </div>
     </div>
     <div class="col-lg-5">
-      <div class="bg-white border rounded-4 p-4">
-        <div class="small text-muted mb-2"><?= e(localizedField($product, 'cat')) ?> · <?= e($product['sku']) ?></div>
-        <h1 class="h3 fw-bold text-navy mb-3"><?= e(localizedField($product, 'name')) ?></h1>
+      <div class="surface-card rounded-4 p-4">
+        <div class="small text-muted-custom mb-2"><?= e(localizedField($product, 'cat')) ?> · <?= e($product['sku']) ?></div>
+        <h1 class="h3 fw-bold text-main mb-3"><?= e(localizedField($product, 'name')) ?></h1>
         <div class="d-flex align-items-baseline gap-3 mb-3">
-          <span class="h4 font-mono fw-bold text-navy mb-0">$<?= number_format((float)$product['price'], 2) ?></span>
-          <span class="small fw-semibold <?= (int)$product['stock'] > 0 ? 'text-success' : 'text-danger' ?>">
+          <span class="h4 font-mono fw-bold text-main mb-0">$<?= number_format((float)$product['price'], 2) ?></span>
+          <span class="small fw-semibold <?= (int)$product['stock'] > 0 ? 'text-emerald' : 'text-danger' ?>">
             <?= (int)$product['stock'] > 0 ? e(t('in_stock')) . ' (' . (int)$product['stock'] . ')' : e(t('out_of_stock')) ?>
           </span>
         </div>
-        <p class="text-muted small mb-4"><?= nl2br(e(localizedField($product, 'description'))) ?></p>
+        <p class="text-muted-custom small mb-4"><?= nl2br(e(localizedField($product, 'description'))) ?></p>
         <form method="post" action="<?= BASE_URL ?>/cart.php" class="d-grid gap-2 mb-2">
           <?= csrfField() ?>
           <input type="hidden" name="action" value="add">
@@ -69,44 +69,44 @@ require_once __DIR__ . '/includes/navbar.php';
             <span class="input-group-text">Qty</span>
             <input type="number" name="quantity" value="1" min="1" max="<?= max(1, (int)$product['stock']) ?>" class="form-control font-mono">
           </div>
-          <button type="submit" class="btn btn-navy fw-semibold" <?= (int)$product['stock'] <= 0 ? 'disabled' : '' ?>><?= e(t('add_to_bag')) ?></button>
+          <button type="submit" class="btn btn-accent fw-semibold" <?= (int)$product['stock'] <= 0 ? 'disabled' : '' ?>><?= e(t('add_to_bag')) ?></button>
         </form>
         <form method="post" action="<?= BASE_URL ?>/user/wishlist.php">
           <?= csrfField() ?>
           <input type="hidden" name="toggle_product_id" value="<?= (int)$product['id'] ?>">
-          <button type="submit" class="btn btn-outline-secondary w-100 btn-sm"><?= e(t('wishlist_save')) ?></button>
+          <button type="submit" class="btn btn-outline-light w-100 btn-sm"><?= e(t('wishlist_save')) ?></button>
         </form>
       </div>
     </div>
   </div>
 
-  <hr class="my-5">
+  <hr class="my-5 border-secondary border-opacity-25">
   <div class="row g-4">
     <div class="col-lg-7">
-      <h2 class="h4 fw-bold text-navy mb-3"><?= e(t('verified_reviews')) ?> (<?= count($reviews) ?>)</h2>
+      <h2 class="h4 fw-bold text-main mb-3"><?= e(t('verified_reviews')) ?> (<?= count($reviews) ?>)</h2>
       <?php foreach ($reviews as $rev): ?>
-        <div class="bg-white border rounded-3 p-3 mb-3">
+        <div class="surface-card rounded-3 p-3 mb-3">
           <div class="d-flex justify-content-between small mb-1">
-            <strong><?= e($rev['author_name']) ?></strong>
+            <strong class="text-main"><?= e($rev['author_name']) ?></strong>
             <span class="text-warning"><?= str_repeat('★', (int)$rev['rating']) ?></span>
           </div>
-          <p class="small text-muted mb-0"><?= e($rev['comment']) ?></p>
+          <p class="small text-muted-custom mb-0"><?= e($rev['comment']) ?></p>
         </div>
       <?php endforeach; ?>
     </div>
     <div class="col-lg-5">
-      <form method="post" class="bg-white border rounded-4 p-4">
+      <form method="post" class="surface-card rounded-4 p-4">
         <?= csrfField() ?>
         <input type="hidden" name="review_submit" value="1">
-        <h3 class="h5 fw-bold mb-3">Write a Review</h3>
+        <h3 class="h5 fw-bold text-main mb-3">Write a Review</h3>
         <?php if (!currentUser($pdo)): ?>
           <div class="mb-3">
-            <label class="form-label small fw-semibold"><?= e(t('full_name')) ?></label>
+            <label class="form-label small fw-semibold text-light"><?= e(t('full_name')) ?></label>
             <input type="text" name="author_name" class="form-control" required>
           </div>
         <?php endif; ?>
         <div class="mb-3">
-          <label class="form-label small fw-semibold">Rating</label>
+          <label class="form-label small fw-semibold text-light">Rating</label>
           <select name="rating" class="form-select">
             <option value="5">5 / 5</option>
             <option value="4">4 / 5</option>
@@ -116,10 +116,10 @@ require_once __DIR__ . '/includes/navbar.php';
           </select>
         </div>
         <div class="mb-3">
-          <label class="form-label small fw-semibold">Comment</label>
+          <label class="form-label small fw-semibold text-light">Comment</label>
           <textarea name="comment" rows="3" class="form-control" required></textarea>
         </div>
-        <button type="submit" class="btn btn-navy w-100">Submit Review</button>
+        <button type="submit" class="btn btn-accent w-100">Submit Review</button>
       </form>
     </div>
   </div>

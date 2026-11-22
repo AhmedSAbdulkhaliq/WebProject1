@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   AlertTriangle,
   BarChart3,
@@ -6,6 +6,7 @@ import {
   FolderTree,
   Package,
   Plus,
+  Search,
   Settings as SettingsIcon,
   ShoppingCart,
   Trash2,
@@ -63,6 +64,10 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
   const [error, setError] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
 
+  // Admin Table Search / Filters
+  const [productQuery, setProductQuery] = useState('');
+  const [orderStatusFilter, setOrderStatusFilter] = useState<string>('all');
+
   // Product Form State (Add / Edit)
   const [editingProductId, setEditingProductId] = useState<number | null>(null);
   const [showProductForm, setShowProductForm] = useState(false);
@@ -115,6 +120,24 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
     refreshOverview();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const filteredProducts = useMemo(() => {
+    if (!data) return [];
+    const q = productQuery.trim().toLowerCase();
+    if (!q) return data.products;
+    return data.products.filter(
+      (p) =>
+        p.nameEn.toLowerCase().includes(q) ||
+        p.nameAr.toLowerCase().includes(q) ||
+        p.sku.toLowerCase().includes(q)
+    );
+  }, [data, productQuery]);
+
+  const filteredOrders = useMemo(() => {
+    if (!data) return [];
+    if (orderStatusFilter === 'all') return data.orders;
+    return data.orders.filter((o) => o.status === orderStatusFilter);
+  }, [data, orderStatusFilter]);
 
   function openAddProduct() {
     setEditingProductId(null);
@@ -249,11 +272,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
     return (
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         {error ? (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+          <div className="p-4 rounded-xl bg-red-950/60 border border-red-500/40 text-sm text-red-300">
             {error}
           </div>
         ) : (
-          <p className="text-sm text-slate-500">Loading administration console...</p>
+          <p className="text-sm text-[#94A3B8]">Loading administration console...</p>
         )}
       </section>
     );
@@ -263,15 +286,19 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
     1,
     ...data.analytics.revenueSeries.map((point) => point.revenue)
   );
+  const inputClass =
+    'w-full px-3 py-2 rounded-lg bg-[#10182A] border border-slate-700 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#3B82F6]';
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-      <div className="grid lg:grid-cols-12 gap-8 items-start">
-        {/* Sidebar */}
-        <aside className="lg:col-span-3 bg-[#0A192F] text-white rounded-2xl p-4 space-y-1">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div className="grid lg:grid-cols-12 gap-7 items-start">
+        {/* Administrative Sidebar */}
+        <aside className="lg:col-span-3 bg-[#10182A] border border-slate-800 rounded-2xl p-4 space-y-1.5 shadow-xl">
           <div className="px-3 py-3 border-b border-slate-800 mb-2">
-            <p className="text-xs text-emerald-400 font-semibold">{t.adminDashTitle}</p>
-            <p className="text-sm font-bold">{t.brand}</p>
+            <p className="text-xs text-[#14B8A6] font-semibold uppercase tracking-wider">
+              {t.adminDashTitle}
+            </p>
+            <p className="text-sm font-bold text-[#F8FAFC] mt-0.5">{t.brand}</p>
           </div>
           {(
             [
@@ -288,7 +315,9 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
               type="button"
               onClick={() => setTab(key)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                tab === key ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800'
+                tab === key
+                  ? 'bg-[#3B82F6] text-white shadow-sm'
+                  : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#141C2F]'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -299,13 +328,41 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
 
         {/* Main Workspace */}
         <div className="lg:col-span-9 space-y-6">
+          {/* Administrative Top Bar */}
+          <div className="bg-[#10182A] border border-slate-800 rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs text-[#94A3B8]">{t.adminDashTitle}</p>
+              <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+                {tab === 'analytics'
+                  ? t.adminAnalytics
+                  : tab === 'products'
+                    ? t.adminProducts
+                    : tab === 'categories'
+                      ? t.adminCategories
+                      : tab === 'orders'
+                        ? t.adminOrders
+                        : tab === 'users'
+                          ? t.adminUsers
+                          : t.adminSettings}
+              </h2>
+            </div>
+            <div className="flex items-center gap-3 text-xs font-mono-num text-[#94A3B8]">
+              <span>
+                {data.analytics.totalProducts} SKU · {data.analytics.totalOrders} Orders
+              </span>
+            </div>
+          </div>
+
           {error && (
-            <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+            <div
+              role="alert"
+              className="p-3 rounded-xl bg-red-950/60 border border-red-500/40 text-xs text-red-300"
+            >
               {error}
             </div>
           )}
           {statusMsg && (
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+            <div className="p-3 rounded-xl bg-[#14B8A6]/15 border border-[#14B8A6]/40 text-xs text-[#14B8A6]">
               {statusMsg}
             </div>
           )}
@@ -313,27 +370,27 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
           {tab === 'analytics' && (
             <div className="space-y-6">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <span className="text-xs text-slate-500">{t.totalSales}</span>
-                  <p className="font-mono-num text-2xl font-bold text-[#0A192F] mt-1">
+                <div className="bg-[#141C2F] border border-slate-800 rounded-xl p-5">
+                  <span className="text-xs text-[#94A3B8]">{t.totalSales}</span>
+                  <p className="font-mono-num text-2xl font-bold text-[#14B8A6] mt-1">
                     ${data.analytics.totalSales.toFixed(2)}
                   </p>
                 </div>
-                <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <span className="text-xs text-slate-500">{t.totalOrders}</span>
-                  <p className="font-mono-num text-2xl font-bold text-[#0A192F] mt-1">
+                <div className="bg-[#141C2F] border border-slate-800 rounded-xl p-5">
+                  <span className="text-xs text-[#94A3B8]">{t.totalOrders}</span>
+                  <p className="font-mono-num text-2xl font-bold text-[#F8FAFC] mt-1">
                     {data.analytics.totalOrders}
                   </p>
                 </div>
-                <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <span className="text-xs text-slate-500">{t.totalProducts}</span>
-                  <p className="font-mono-num text-2xl font-bold text-[#0A192F] mt-1">
+                <div className="bg-[#141C2F] border border-slate-800 rounded-xl p-5">
+                  <span className="text-xs text-[#94A3B8]">{t.totalProducts}</span>
+                  <p className="font-mono-num text-2xl font-bold text-[#3B82F6] mt-1">
                     {data.analytics.totalProducts}
                   </p>
                 </div>
-                <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <span className="text-xs text-slate-500">{t.totalUsers}</span>
-                  <p className="font-mono-num text-2xl font-bold text-[#0A192F] mt-1">
+                <div className="bg-[#141C2F] border border-slate-800 rounded-xl p-5">
+                  <span className="text-xs text-[#94A3B8]">{t.totalUsers}</span>
+                  <p className="font-mono-num text-2xl font-bold text-[#8B5CF6] mt-1">
                     {data.analytics.totalUsers}
                   </p>
                 </div>
@@ -341,46 +398,49 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
 
               {/* Monthly Revenue Chart + Low Stock Alerts */}
               <div className="grid lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-                  <h2 className="font-display text-lg font-bold text-[#0A192F]">
+                <div className="lg:col-span-7 bg-[#141C2F] border border-slate-800 rounded-2xl p-6 space-y-4">
+                  <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
                     {t.revenueOverview}
                   </h2>
                   <div className="flex items-end gap-4 h-48 pt-6">
                     {data.analytics.revenueSeries.map((pt) => {
                       const heightPct = Math.max(12, Math.round((pt.revenue / maxRevenue) * 100));
                       return (
-                        <div key={pt.month} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                          <span className="text-[11px] font-mono-num text-slate-600">
+                        <div
+                          key={pt.month}
+                          className="flex-1 flex flex-col items-center gap-2 h-full justify-end"
+                        >
+                          <span className="text-[11px] font-mono-num text-[#94A3B8]">
                             ${pt.revenue.toFixed(0)}
                           </span>
                           <div
-                            className="w-full max-w-[52px] rounded-t-lg bg-blue-600"
+                            className="w-full max-w-[52px] rounded-t-lg bg-gradient-to-t from-[#3B82F6] to-[#14B8A6]"
                             style={{ height: `${heightPct}%` }}
                           />
-                          <span className="text-xs font-mono-num text-slate-500">{pt.month}</span>
+                          <span className="text-xs font-mono-num text-[#94A3B8]">{pt.month}</span>
                         </div>
                       );
                     })}
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-                  <div className="flex items-center gap-2 text-amber-700">
+                <div className="lg:col-span-5 bg-[#141C2F] border border-slate-800 rounded-2xl p-6 space-y-4">
+                  <div className="flex items-center gap-2 text-amber-400">
                     <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <h2 className="font-display text-lg font-bold text-[#0A192F]">
+                    <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
                       {t.lowStockAlerts} ({data.analytics.lowStockCount})
                     </h2>
                   </div>
                   {data.analytics.lowStockProducts.length === 0 ? (
-                    <p className="text-sm text-slate-500">All inventory levels are healthy.</p>
+                    <p className="text-sm text-[#94A3B8]">All inventory levels are healthy.</p>
                   ) : (
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-slate-800">
                       {data.analytics.lowStockProducts.map((p) => (
                         <div key={p.id} className="py-2.5 flex items-center justify-between text-sm">
-                          <span className="text-slate-800 truncate pe-2">
+                          <span className="text-slate-200 truncate pe-2">
                             {lang === 'ar' ? p.nameAr : p.nameEn}
                           </span>
-                          <span className="font-mono-num font-bold text-amber-700 shrink-0">
+                          <span className="font-mono-num font-bold text-amber-400 shrink-0">
                             {p.stock} left
                           </span>
                         </div>
@@ -391,27 +451,29 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
               </div>
 
               {/* Recent Orders */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-                <h2 className="font-display text-lg font-bold text-[#0A192F]">{t.recentOrders}</h2>
+              <div className="bg-[#141C2F] border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h2 className="font-display text-lg font-bold text-[#F8FAFC]">{t.recentOrders}</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200 text-xs text-slate-500">
+                      <tr className="border-b border-slate-800 text-xs text-[#94A3B8]">
                         <th className="py-2 text-start">{t.orderNumberLabel}</th>
                         <th className="py-2 text-start">Customer</th>
                         <th className="py-2 text-start">Status</th>
                         <th className="py-2 text-end">{t.total}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-800/80">
                       {data.orders.slice(0, 6).map((o) => (
                         <tr key={o.id}>
-                          <td className="py-2.5 font-mono-num font-semibold">{o.orderNumber}</td>
-                          <td className="py-2.5 text-slate-700">{o.customerName}</td>
-                          <td className="py-2.5 text-blue-700 font-medium">
+                          <td className="py-2.5 font-mono-num font-semibold text-[#F8FAFC]">
+                            {o.orderNumber}
+                          </td>
+                          <td className="py-2.5 text-slate-300">{o.customerName}</td>
+                          <td className="py-2.5 text-[#3B82F6] font-medium">
                             {t.statusLabels[o.status]}
                           </td>
-                          <td className="py-2.5 text-end font-mono-num font-semibold">
+                          <td className="py-2.5 text-end font-mono-num font-semibold text-[#14B8A6]">
                             ${o.total.toFixed(2)}
                           </td>
                         </tr>
@@ -425,12 +487,24 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
 
           {tab === 'products' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h1 className="font-display text-2xl font-bold text-[#0A192F]">{t.adminProducts}</h1>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="relative flex-1 min-w-[220px] max-w-sm">
+                  <Search
+                    className="w-4 h-4 text-[#94A3B8] absolute top-1/2 -translate-y-1/2 start-3"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={productQuery}
+                    onChange={(e) => setProductQuery(e.target.value)}
+                    placeholder={t.searchPlaceholder}
+                    className={`${inputClass} ps-9`}
+                  />
+                </div>
                 <button
                   type="button"
                   onClick={openAddProduct}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0A192F] text-white text-sm font-semibold hover:bg-blue-600"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-blue-500 text-white text-sm font-semibold btn-glow"
                 >
                   <Plus className="w-4 h-4" aria-hidden="true" />
                   <span>{t.addProduct}</span>
@@ -440,14 +514,14 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
               {showProductForm && (
                 <form
                   onSubmit={handleSaveProduct}
-                  className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4"
+                  className="bg-[#141C2F] border border-slate-800 rounded-2xl p-6 space-y-4"
                 >
-                  <h2 className="font-display text-lg font-bold text-[#0A192F]">
+                  <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
                     {editingProductId ? t.editProduct : t.addProduct}
                   </h2>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="prod-name-en" className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="prod-name-en" className="block text-xs font-semibold text-slate-300 mb-1">
                         Name (English)
                       </label>
                       <input
@@ -456,11 +530,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         required
                         value={pNameEn}
                         onChange={(e) => setPNameEn(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                        className={inputClass}
                       />
                     </div>
                     <div>
-                      <label htmlFor="prod-name-ar" className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="prod-name-ar" className="block text-xs font-semibold text-slate-300 mb-1">
                         Name (Arabic)
                       </label>
                       <input
@@ -468,11 +542,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         type="text"
                         value={pNameAr}
                         onChange={(e) => setPNameAr(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                        className={inputClass}
                       />
                     </div>
                     <div>
-                      <label htmlFor="prod-price" className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="prod-price" className="block text-xs font-semibold text-slate-300 mb-1">
                         Price ($)
                       </label>
                       <input
@@ -483,11 +557,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         required
                         value={pPrice}
                         onChange={(e) => setPPrice(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono-num"
+                        className={`${inputClass} font-mono-num`}
                       />
                     </div>
                     <div>
-                      <label htmlFor="prod-stock" className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="prod-stock" className="block text-xs font-semibold text-slate-300 mb-1">
                         Stock
                       </label>
                       <input
@@ -497,18 +571,18 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         required
                         value={pStock}
                         onChange={(e) => setPStock(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono-num"
+                        className={`${inputClass} font-mono-num`}
                       />
                     </div>
                     <div>
-                      <label htmlFor="prod-cat" className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="prod-cat" className="block text-xs font-semibold text-slate-300 mb-1">
                         Category
                       </label>
                       <select
                         id="prod-cat"
                         value={pCatId}
                         onChange={(e) => setPCatId(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                        className={inputClass}
                       >
                         {data.categories.map((c) => (
                           <option key={c.id} value={c.id}>
@@ -518,7 +592,7 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="prod-sku" className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="prod-sku" className="block text-xs font-semibold text-slate-300 mb-1">
                         SKU
                       </label>
                       <input
@@ -526,20 +600,20 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         type="text"
                         value={pSku}
                         onChange={(e) => setPSku(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono-num"
+                        className={`${inputClass} font-mono-num`}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="prod-img" className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="prod-img" className="block text-xs font-semibold text-slate-300 mb-1">
                       Product Image Asset
                     </label>
                     <select
                       id="prod-img"
                       value={pImageUrl}
                       onChange={(e) => setPImageUrl(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                      className={inputClass}
                     >
                       {IMAGE_PRESETS.map((img) => (
                         <option key={img} value={img}>
@@ -551,7 +625,7 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="prod-desc-en" className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="prod-desc-en" className="block text-xs font-semibold text-slate-300 mb-1">
                         Description (EN)
                       </label>
                       <textarea
@@ -559,11 +633,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         rows={2}
                         value={pDescEn}
                         onChange={(e) => setPDescEn(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                        className={inputClass}
                       />
                     </div>
                     <div>
-                      <label htmlFor="prod-desc-ar" className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label htmlFor="prod-desc-ar" className="block text-xs font-semibold text-slate-300 mb-1">
                         Description (AR)
                       </label>
                       <textarea
@@ -571,16 +645,17 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         rows={2}
                         value={pDescAr}
                         onChange={(e) => setPDescAr(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                        className={inputClass}
                       />
                     </div>
                   </div>
 
-                  <label className="flex items-center gap-2 text-xs text-slate-700">
+                  <label className="flex items-center gap-2 text-xs text-slate-300">
                     <input
                       type="checkbox"
                       checked={pFeatured}
                       onChange={(e) => setPFeatured(e.target.checked)}
+                      className="accent-[#3B82F6]"
                     />
                     <span>Featured on storefront</span>
                   </label>
@@ -588,14 +663,14 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                   <div className="flex gap-3">
                     <button
                       type="submit"
-                      className="px-5 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700"
+                      className="px-5 py-2.5 rounded-lg bg-[#14B8A6] text-[#0B1020] text-sm font-bold hover:bg-teal-400"
                     >
                       {t.saveProfile}
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowProductForm(false)}
-                      className="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700"
+                      className="px-5 py-2.5 rounded-lg border border-slate-700 text-sm font-semibold text-slate-300"
                     >
                       Cancel
                     </button>
@@ -603,10 +678,10 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                 </form>
               )}
 
-              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <div className="bg-[#141C2F] border border-slate-800 rounded-2xl overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+                    <thead className="bg-[#10182A] border-b border-slate-800 text-xs text-[#94A3B8]">
                       <tr>
                         <th className="px-4 py-3 text-start">Product</th>
                         <th className="px-4 py-3 text-start">SKU</th>
@@ -615,22 +690,24 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         <th className="px-4 py-3 text-end">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {data.products.map((p) => (
-                        <tr key={p.id}>
-                          <td className="px-4 py-3 font-medium text-slate-900">
+                    <tbody className="divide-y divide-slate-800/80">
+                      {filteredProducts.map((p) => (
+                        <tr key={p.id} className="hover:bg-[#10182A]/60 transition-colors">
+                          <td className="px-4 py-3 font-medium text-[#F8FAFC]">
                             {lang === 'ar' ? p.nameAr : p.nameEn}
                           </td>
-                          <td className="px-4 py-3 font-mono-num text-xs text-slate-500">{p.sku}</td>
-                          <td className="px-4 py-3 text-end font-mono-num">${p.price.toFixed(2)}</td>
-                          <td className="px-4 py-3 text-end font-mono-num">{p.stock}</td>
+                          <td className="px-4 py-3 font-mono-num text-xs text-[#94A3B8]">{p.sku}</td>
+                          <td className="px-4 py-3 text-end font-mono-num text-[#14B8A6]">
+                            ${p.price.toFixed(2)}
+                          </td>
+                          <td className="px-4 py-3 text-end font-mono-num text-[#F8FAFC]">{p.stock}</td>
                           <td className="px-4 py-3 text-end">
                             <div className="inline-flex items-center gap-2">
                               <button
                                 type="button"
                                 onClick={() => openEditProduct(p)}
                                 aria-label={`Edit ${p.nameEn}`}
-                                className="p-2 text-slate-600 hover:text-blue-600"
+                                className="p-2 text-[#94A3B8] hover:text-[#3B82F6]"
                               >
                                 <Edit3 className="w-4 h-4" />
                               </button>
@@ -648,7 +725,7 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                                   })
                                 }
                                 aria-label={`Delete ${p.nameEn}`}
-                                className="p-2 text-slate-500 hover:text-red-600"
+                                className="p-2 text-[#94A3B8] hover:text-red-400"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -665,13 +742,12 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
 
           {tab === 'categories' && (
             <div className="space-y-6">
-              <h1 className="font-display text-2xl font-bold text-[#0A192F]">{t.adminCategories}</h1>
               <form
                 onSubmit={handleAddCategory}
-                className="bg-white border border-slate-200 rounded-2xl p-6 grid sm:grid-cols-3 gap-4 items-end"
+                className="bg-[#141C2F] border border-slate-800 rounded-2xl p-6 grid sm:grid-cols-3 gap-4 items-end"
               >
                 <div>
-                  <label htmlFor="cat-en" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="cat-en" className="block text-xs font-semibold text-slate-300 mb-1">
                     Category (EN)
                   </label>
                   <input
@@ -680,11 +756,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                     required
                     value={catNameEn}
                     onChange={(e) => setCatNameEn(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="cat-ar" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="cat-ar" className="block text-xs font-semibold text-slate-300 mb-1">
                     Category (AR)
                   </label>
                   <input
@@ -692,23 +768,23 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                     type="text"
                     value={catNameAr}
                     onChange={(e) => setCatNameAr(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    className={inputClass}
                   />
                 </div>
                 <button
                   type="submit"
-                  className="py-2.5 px-4 rounded-lg bg-[#0A192F] text-white text-sm font-semibold hover:bg-blue-600"
+                  className="py-2.5 px-4 rounded-lg bg-[#3B82F6] hover:bg-blue-500 text-white text-sm font-semibold btn-glow"
                 >
                   Add Category
                 </button>
               </form>
 
-              <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100">
+              <div className="bg-[#141C2F] border border-slate-800 rounded-2xl divide-y divide-slate-800">
                 {data.categories.map((cat) => (
                   <div key={cat.id} className="p-4 flex items-center justify-between">
                     <div>
-                      <p className="font-semibold text-slate-900">{cat.nameEn}</p>
-                      <p className="text-xs text-slate-500">{cat.nameAr}</p>
+                      <p className="font-semibold text-[#F8FAFC]">{cat.nameEn}</p>
+                      <p className="text-xs text-[#94A3B8]">{cat.nameAr}</p>
                     </div>
                     <button
                       type="button"
@@ -724,7 +800,7 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                         })
                       }
                       aria-label={`Delete ${cat.nameEn}`}
-                      className="p-2 text-slate-500 hover:text-red-600"
+                      className="p-2 text-[#94A3B8] hover:text-red-400"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -735,12 +811,29 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
           )}
 
           {tab === 'orders' && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-              <h1 className="font-display text-2xl font-bold text-[#0A192F]">{t.adminOrders}</h1>
+            <div className="bg-[#141C2F] border border-slate-800 rounded-2xl p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h1 className="font-display text-xl font-bold text-[#F8FAFC]">{t.adminOrders}</h1>
+                <select
+                  aria-label="Filter orders by status"
+                  value={orderStatusFilter}
+                  onChange={(e) => setOrderStatusFilter(e.target.value)}
+                  className="px-3 py-2 rounded-lg bg-[#10182A] border border-slate-700 text-xs text-[#F8FAFC]"
+                >
+                  <option value="all">{t.allCategories}</option>
+                  {(['pending', 'processing', 'shipped', 'delivered', 'cancelled'] as OrderStatus[]).map(
+                    (st) => (
+                      <option key={st} value={st}>
+                        {t.statusLabels[st]}
+                      </option>
+                    )
+                  )}
+                </select>
+              </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs text-slate-500">
+                    <tr className="border-b border-slate-800 text-xs text-[#94A3B8]">
                       <th className="py-2 text-start">Order</th>
                       <th className="py-2 text-start">Customer</th>
                       <th className="py-2 text-start">City</th>
@@ -748,13 +841,15 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                       <th className="py-2 text-end">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {data.orders.map((o) => (
+                  <tbody className="divide-y divide-slate-800/80">
+                    {filteredOrders.map((o) => (
                       <tr key={o.id}>
-                        <td className="py-3 font-mono-num font-semibold">{o.orderNumber}</td>
-                        <td className="py-3">{o.customerName}</td>
-                        <td className="py-3 text-slate-500">{o.shippingCity}</td>
-                        <td className="py-3 text-end font-mono-num font-semibold">
+                        <td className="py-3 font-mono-num font-semibold text-[#F8FAFC]">
+                          {o.orderNumber}
+                        </td>
+                        <td className="py-3 text-slate-300">{o.customerName}</td>
+                        <td className="py-3 text-[#94A3B8]">{o.shippingCity}</td>
+                        <td className="py-3 text-end font-mono-num font-semibold text-[#14B8A6]">
                           ${o.total.toFixed(2)}
                         </td>
                         <td className="py-3 text-end">
@@ -762,7 +857,7 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                             aria-label={`Update status for ${o.orderNumber}`}
                             value={o.status}
                             onChange={(e) => handleOrderStatus(o.id, e.target.value as OrderStatus)}
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs"
+                            className="px-2.5 py-1.5 rounded-lg bg-[#10182A] border border-slate-700 text-xs text-[#F8FAFC]"
                           >
                             {(['pending', 'processing', 'shipped', 'delivered', 'cancelled'] as OrderStatus[]).map(
                               (st) => (
@@ -782,32 +877,34 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
           )}
 
           {tab === 'users' && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-              <h1 className="font-display text-2xl font-bold text-[#0A192F]">{t.adminUsers}</h1>
+            <div className="bg-[#141C2F] border border-slate-800 rounded-2xl p-6 space-y-4">
+              <h1 className="font-display text-xl font-bold text-[#F8FAFC]">{t.adminUsers}</h1>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs text-slate-500">
+                    <tr className="border-b border-slate-800 text-xs text-[#94A3B8]">
                       <th className="py-2 text-start">Name</th>
                       <th className="py-2 text-start">Email</th>
                       <th className="py-2 text-start">Role</th>
                       <th className="py-2 text-end">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-800/80">
                     {data.users.map((u) => (
                       <tr key={u.id}>
-                        <td className="py-3 font-medium">{u.fullName}</td>
-                        <td className="py-3 text-slate-600">{u.email}</td>
-                        <td className="py-3 font-mono-num text-xs uppercase">{u.role}</td>
+                        <td className="py-3 font-medium text-[#F8FAFC]">{u.fullName}</td>
+                        <td className="py-3 text-[#94A3B8]">{u.email}</td>
+                        <td className="py-3 font-mono-num text-xs uppercase text-[#3B82F6]">
+                          {u.role}
+                        </td>
                         <td className="py-3 text-end">
                           <button
                             type="button"
                             onClick={() => handleToggleUser(u.id)}
                             className={`px-3 py-1 rounded text-xs font-semibold ${
                               u.active
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : 'bg-slate-100 text-slate-600'
+                                ? 'bg-[#14B8A6]/15 text-[#14B8A6] border border-[#14B8A6]/40'
+                                : 'bg-slate-800 text-[#94A3B8]'
                             }`}
                           >
                             {u.active ? 'Active' : 'Suspended'}
@@ -824,12 +921,12 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
           {tab === 'settings' && (
             <form
               onSubmit={handleSaveSettings}
-              className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 max-w-2xl"
+              className="bg-[#141C2F] border border-slate-800 rounded-2xl p-6 space-y-4 max-w-2xl"
             >
-              <h1 className="font-display text-2xl font-bold text-[#0A192F]">{t.adminSettings}</h1>
+              <h1 className="font-display text-xl font-bold text-[#F8FAFC]">{t.adminSettings}</h1>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="set-en" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="set-en" className="block text-xs font-semibold text-slate-300 mb-1">
                     Store Name (EN)
                   </label>
                   <input
@@ -837,11 +934,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                     type="text"
                     value={sStoreEn}
                     onChange={(e) => setSStoreEn(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="set-ar" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="set-ar" className="block text-xs font-semibold text-slate-300 mb-1">
                     Store Name (AR)
                   </label>
                   <input
@@ -849,11 +946,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                     type="text"
                     value={sStoreAr}
                     onChange={(e) => setSStoreAr(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="set-email" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="set-email" className="block text-xs font-semibold text-slate-300 mb-1">
                     Support Email
                   </label>
                   <input
@@ -861,11 +958,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                     type="email"
                     value={sEmail}
                     onChange={(e) => setSEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="set-thresh" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="set-thresh" className="block text-xs font-semibold text-slate-300 mb-1">
                     Free Shipping Threshold ($)
                   </label>
                   <input
@@ -873,11 +970,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                     type="number"
                     value={sThreshold}
                     onChange={(e) => setSThreshold(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono-num"
+                    className={`${inputClass} font-mono-num`}
                   />
                 </div>
                 <div>
-                  <label htmlFor="set-fee" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="set-fee" className="block text-xs font-semibold text-slate-300 mb-1">
                     Flat Shipping Fee ($)
                   </label>
                   <input
@@ -885,11 +982,11 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                     type="number"
                     value={sShippingFee}
                     onChange={(e) => setSShippingFee(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono-num"
+                    className={`${inputClass} font-mono-num`}
                   />
                 </div>
                 <div>
-                  <label htmlFor="set-low" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="set-low" className="block text-xs font-semibold text-slate-300 mb-1">
                     Low-Stock Alert Threshold
                   </label>
                   <input
@@ -897,13 +994,13 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                     type="number"
                     value={sLowStock}
                     onChange={(e) => setSLowStock(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono-num"
+                    className={`${inputClass} font-mono-num`}
                   />
                 </div>
               </div>
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-lg bg-[#0A192F] text-white text-sm font-semibold hover:bg-blue-600"
+                className="px-6 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-blue-500 text-white text-sm font-semibold btn-glow"
               >
                 {t.saveProfile}
               </button>
@@ -915,18 +1012,18 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
       {/* Destructive Action Confirmation Dialog */}
       {confirmAction && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1020]/80 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-xl">
-            <h2 className="font-display text-lg font-bold text-[#0A192F]">Confirm Action</h2>
-            <p className="text-sm text-slate-700">{confirmAction.message}</p>
+          <div className="bg-[#141C2F] border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+            <h2 className="font-display text-lg font-bold text-[#F8FAFC]">Confirm Action</h2>
+            <p className="text-sm text-slate-300">{confirmAction.message}</p>
             <div className="flex justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setConfirmAction(null)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700"
+                className="px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800"
               >
                 Cancel
               </button>
@@ -937,7 +1034,7 @@ export function AdminDashboard({ lang, onCatalogChanged }: AdminDashboardProps) 
                   setConfirmAction(null);
                   await fn();
                 }}
-                className="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700"
+                className="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-500"
               >
                 {t.deleteAction}
               </button>

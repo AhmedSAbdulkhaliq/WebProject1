@@ -17,7 +17,7 @@ img {
   }
   .table-responsive-stack tr {
     display: block;
-    border-bottom: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-subtle);
     padding: 0.75rem 0;
   }
   .table-responsive-stack td {

@@ -129,7 +129,6 @@ export default function App() {
 
   function navigateTo(nextView: AppView, resolvedUser?: User | null) {
     const activeUser = resolvedUser !== undefined ? resolvedUser : currentUser;
-    // Role-based access check
     if (nextView === 'admin' && activeUser?.role !== 'admin') {
       notify(
         lang === 'ar'
@@ -217,7 +216,7 @@ export default function App() {
   const selectedProduct = products.find((p) => p.id === selectedProductId) ?? products[0] ?? null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#0B1020] text-[#F8FAFC]">
       <Header
         lang={lang}
         currentView={view}
@@ -232,16 +231,17 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed top-20 end-5 z-50 px-4 py-3 rounded-xl bg-white text-[#0A192F] text-xs font-semibold shadow-lg border border-emerald-500"
+          className="fixed top-20 end-5 z-50 px-4 py-3 rounded-xl bg-[#141C2F] text-[#F8FAFC] text-xs font-semibold shadow-2xl border border-[#14B8A6]/70"
         >
           {toast}
         </div>
       )}
 
-      <main className="flex-1">
+      <main key={view} className="flex-1 page-fade">
         {loading ? (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 text-center text-sm text-slate-500">
-            Loading catalog...
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-24 text-center space-y-3">
+            <div className="w-8 h-8 rounded-full border-2 border-[#3B82F6] border-t-transparent animate-spin mx-auto" />
+            <p className="text-sm text-[#94A3B8]">Loading catalog...</p>
           </div>
         ) : view === 'home' ? (
           <HomePage

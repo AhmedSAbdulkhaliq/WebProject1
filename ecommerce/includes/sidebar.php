@@ -3,13 +3,13 @@ declare(strict_types=1);
 $currentPage = basename($_SERVER['PHP_SELF']);
 $isAdminNav = !empty($isAdminLayout);
 ?>
-<aside class="dashboard-sidebar <?= $isAdminNav ? 'sidebar-navy' : 'bg-white border' ?> rounded-3 p-3">
-  <div class="d-flex justify-content-between align-items-center d-lg-block mb-lg-3 pb-lg-2 border-bottom">
+<aside class="dashboard-sidebar <?= $isAdminNav ? 'sidebar-navy' : '' ?> rounded-4 p-3">
+  <div class="d-flex justify-content-between align-items-center d-lg-block mb-lg-3 pb-lg-2 border-bottom border-secondary border-opacity-25">
     <div>
-      <small class="text-uppercase opacity-75 d-block"><?= e($isAdminNav ? t('admin') : t('account')) ?></small>
-      <strong class="fs-6"><?= e(t('dashboard')) ?></strong>
+      <small class="text-uppercase text-emerald fw-semibold d-block"><?= e($isAdminNav ? t('admin') : t('account')) ?></small>
+      <strong class="fs-6 text-main"><?= e(t('dashboard')) ?></strong>
     </div>
-    <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarLinks">
+    <button class="btn btn-sm btn-outline-light d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarLinks">
       <i class="bi bi-list"></i>
     </button>
   </div>

@@ -29,17 +29,17 @@ require_once __DIR__ . '/../includes/navbar.php';
   <div class="row g-4">
     <div class="col-lg-3"><?php require __DIR__ . '/../includes/sidebar.php'; ?></div>
     <div class="col-lg-9">
-      <div class="bg-white border rounded-4 p-4 table-responsive">
-        <h1 class="h4 fw-bold text-navy mb-4"><?= e(t('orders')) ?></h1>
+      <div class="surface-card rounded-4 p-4 table-responsive">
+        <h1 class="h4 fw-bold text-main mb-4"><?= e(t('orders')) ?></h1>
         <table class="table align-middle table-responsive-stack mb-0">
-          <thead><tr class="small text-muted"><th>Order</th><th>Customer</th><th>City</th><th class="text-end">Total</th><th>Status</th></tr></thead>
+          <thead><tr class="small text-muted-custom"><th>Order</th><th>Customer</th><th>City</th><th class="text-end">Total</th><th>Status</th></tr></thead>
           <tbody>
             <?php foreach ($orders as $o): ?>
               <tr>
-                <td data-label="Order" class="font-mono fw-semibold"><?= e($o['order_number']) ?></td>
-                <td data-label="Customer"><?= e($o['customer_name']) ?></td>
-                <td data-label="City"><?= e($o['shipping_city']) ?></td>
-                <td data-label="Total" class="text-end font-mono">$<?= number_format((float)$o['total'], 2) ?></td>
+                <td data-label="Order" class="font-mono fw-semibold text-main"><?= e($o['order_number']) ?></td>
+                <td data-label="Customer" class="text-light"><?= e($o['customer_name']) ?></td>
+                <td data-label="City" class="text-muted-custom"><?= e($o['shipping_city']) ?></td>
+                <td data-label="Total" class="text-end font-mono text-emerald">$<?= number_format((float)$o['total'], 2) ?></td>
                 <td data-label="Status">
                   <form method="post" class="d-flex gap-1">
                     <?= csrfField() ?>
@@ -49,7 +49,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         <option value="<?= $st ?>" <?= $o['status'] === $st ? 'selected' : '' ?>><?= e(t('status_' . $st)) ?></option>
                       <?php endforeach; ?>
                     </select>
-                    <button type="submit" class="btn btn-sm btn-navy">Save</button>
+                    <button type="submit" class="btn btn-sm btn-accent">Save</button>
                   </form>
                 </td>
               </tr>

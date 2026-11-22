@@ -28,20 +28,20 @@ require_once __DIR__ . '/../includes/navbar.php';
     <div class="col-lg-3"><?php require __DIR__ . '/../includes/sidebar.php'; ?></div>
     <div class="col-lg-9">
       <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 fw-bold text-navy mb-0"><?= e(t('products')) ?></h1>
-        <a href="<?= BASE_URL ?>/admin/add_product.php" class="btn btn-navy"><?= e(t('add_product')) ?></a>
+        <h1 class="h3 fw-bold text-main mb-0"><?= e(t('products')) ?></h1>
+        <a href="<?= BASE_URL ?>/admin/add_product.php" class="btn btn-accent"><?= e(t('add_product')) ?></a>
       </div>
-      <div class="bg-white border rounded-4 p-4 table-responsive">
+      <div class="surface-card rounded-4 p-4 table-responsive">
         <table class="table align-middle table-responsive-stack mb-0">
-          <thead><tr class="small text-muted"><th>Product</th><th>SKU</th><th>Category</th><th class="text-end">Price</th><th class="text-end">Stock</th><th class="text-end">Actions</th></tr></thead>
+          <thead><tr class="small text-muted-custom"><th>Product</th><th>SKU</th><th>Category</th><th class="text-end">Price</th><th class="text-end">Stock</th><th class="text-end">Actions</th></tr></thead>
           <tbody>
             <?php foreach ($products as $p): ?>
               <tr>
-                <td data-label="Product" class="fw-semibold"><?= e(localizedField($p, 'name')) ?></td>
-                <td data-label="SKU" class="font-mono small"><?= e($p['sku']) ?></td>
-                <td data-label="Category" class="small"><?= e($p['cat_en']) ?></td>
-                <td data-label="Price" class="text-end font-mono">$<?= number_format((float)$p['price'], 2) ?></td>
-                <td data-label="Stock" class="text-end font-mono"><?= (int)$p['stock'] ?></td>
+                <td data-label="Product" class="fw-semibold text-main"><?= e(localizedField($p, 'name')) ?></td>
+                <td data-label="SKU" class="font-mono small text-muted-custom"><?= e($p['sku']) ?></td>
+                <td data-label="Category" class="small text-light"><?= e($p['cat_en']) ?></td>
+                <td data-label="Price" class="text-end font-mono text-emerald">$<?= number_format((float)$p['price'], 2) ?></td>
+                <td data-label="Stock" class="text-end font-mono text-main"><?= (int)$p['stock'] ?></td>
                 <td data-label="Actions" class="text-end">
                   <a href="<?= BASE_URL ?>/admin/edit_product.php?id=<?= (int)$p['id'] ?>" class="btn btn-sm btn-outline-primary"><?= e(t('edit')) ?></a>
                   <form method="post" class="d-inline">

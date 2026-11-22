@@ -30,21 +30,21 @@ require_once __DIR__ . '/../includes/navbar.php';
   <div class="row g-4">
     <div class="col-lg-3"><?php require __DIR__ . '/../includes/sidebar.php'; ?></div>
     <div class="col-lg-9">
-      <div class="bg-white border rounded-4 p-4 table-responsive">
-        <h1 class="h4 fw-bold text-navy mb-4"><?= e(t('users')) ?></h1>
+      <div class="surface-card rounded-4 p-4 table-responsive">
+        <h1 class="h4 fw-bold text-main mb-4"><?= e(t('users')) ?></h1>
         <table class="table align-middle mb-0">
-          <thead><tr class="small text-muted"><th>Name</th><th>Email</th><th>Role</th><th class="text-end">Account</th></tr></thead>
+          <thead><tr class="small text-muted-custom"><th>Name</th><th>Email</th><th>Role</th><th class="text-end">Account</th></tr></thead>
           <tbody>
             <?php foreach ($users as $u): ?>
               <tr>
-                <td class="fw-semibold"><?= e($u['full_name']) ?></td>
-                <td class="small text-muted"><?= e($u['email']) ?></td>
-                <td class="font-mono small text-uppercase"><?= e($u['role']) ?></td>
+                <td class="fw-semibold text-main"><?= e($u['full_name']) ?></td>
+                <td class="small text-muted-custom"><?= e($u['email']) ?></td>
+                <td class="font-mono small text-uppercase text-accent"><?= e($u['role']) ?></td>
                 <td class="text-end">
                   <form method="post" class="d-inline">
                     <?= csrfField() ?>
                     <input type="hidden" name="toggle_user_id" value="<?= (int)$u['id'] ?>">
-                    <button type="submit" class="btn btn-sm <?= (int)$u['is_active'] === 1 ? 'btn-outline-success' : 'btn-outline-secondary' ?>">
+                    <button type="submit" class="btn btn-sm <?= (int)$u['is_active'] === 1 ? 'btn-outline-info' : 'btn-outline-secondary' ?>">
                       <?= (int)$u['is_active'] === 1 ? 'Active' : 'Suspended' ?>
                     </button>
                   </form>

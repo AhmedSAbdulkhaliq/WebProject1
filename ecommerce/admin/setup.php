@@ -39,23 +39,38 @@ $pageTitle = 'First-Run Admin Setup';
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/navbar.php';
 ?>
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-      <div class="card border shadow-sm rounded-4 p-4">
-        <h1 class="h4 fw-bold text-navy mb-2">Initial Administrator Setup</h1>
-        <p class="small text-muted mb-3">Create the first administrator account. This setup route locks automatically once complete.</p>
-        <?php if ($error): ?><div class="alert alert-danger small"><?= e($error) ?></div><?php endif; ?>
-        <form method="post">
-          <?= csrfField() ?>
-          <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('full_name')) ?></label><input type="text" name="full_name" class="form-control" required></div>
-          <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('email')) ?></label><input type="email" name="email" class="form-control" required></div>
-          <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('password')) ?></label><input type="password" name="password" class="form-control" minlength="8" required></div>
-          <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('confirm_password')) ?></label><input type="password" name="confirm_password" class="form-control" minlength="8" required></div>
-          <button type="submit" class="btn btn-navy w-100 fw-semibold">Create Administrator</button>
-        </form>
+<section class="hero-atmosphere py-5">
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="glass-card rounded-4 p-4 p-sm-5">
+          <div class="small fw-semibold text-emerald mb-1"><i class="bi bi-shield-check me-1"></i><?= e(t('brand')) ?></div>
+          <h1 class="h4 fw-bold text-main mb-2">Initial Administrator Setup</h1>
+          <p class="small text-muted-custom mb-3">Create the first administrator account. This setup route locks automatically once complete.</p>
+          <?php if ($error): ?><div class="alert alert-danger small"><?= e($error) ?></div><?php endif; ?>
+          <form method="post">
+            <?= csrfField() ?>
+            <div class="mb-3"><label class="form-label small fw-semibold text-light"><?= e(t('full_name')) ?></label><input type="text" name="full_name" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold text-light"><?= e(t('email')) ?></label><input type="email" name="email" class="form-control" required></div>
+            <div class="mb-3">
+              <label for="adm_pw" class="form-label small fw-semibold text-light"><?= e(t('password')) ?></label>
+              <div class="input-group">
+                <input type="password" id="adm_pw" name="password" class="form-control" minlength="8" required>
+                <button class="btn btn-outline-secondary" type="button" data-toggle-password="adm_pw" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label for="adm_pw_conf" class="form-label small fw-semibold text-light"><?= e(t('confirm_password')) ?></label>
+              <div class="input-group">
+                <input type="password" id="adm_pw_conf" name="confirm_password" class="form-control" minlength="8" required>
+                <button class="btn btn-outline-secondary" type="button" data-toggle-password="adm_pw_conf" aria-label="Show confirm password"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-teal w-100 fw-bold">Create Administrator</button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -115,55 +115,55 @@ require_once __DIR__ . '/includes/navbar.php';
 ?>
 <section class="container py-5">
   <?php if ($confirmedOrderNumber): ?>
-    <div class="bg-white border rounded-4 p-5 mx-auto" style="max-width:640px;">
-      <h1 class="h3 fw-bold text-success mb-2"><?= e(t('order_confirmed')) ?></h1>
-      <p class="text-muted mb-3">Cash on Delivery order placed successfully. Reference: <strong class="font-mono text-navy"><?= e($confirmedOrderNumber) ?></strong></p>
-      <a href="<?= BASE_URL ?>/shop.php" class="btn btn-navy"><?= e(t('shop')) ?></a>
+    <div class="surface-card rounded-4 p-5 mx-auto" style="max-width:640px;">
+      <h1 class="h3 fw-bold text-emerald mb-2"><?= e(t('order_confirmed')) ?></h1>
+      <p class="text-muted-custom mb-3">Cash on Delivery order placed successfully. Reference: <strong class="font-mono text-main"><?= e($confirmedOrderNumber) ?></strong></p>
+      <a href="<?= BASE_URL ?>/shop.php" class="btn btn-accent"><?= e(t('shop')) ?></a>
     </div>
   <?php else: ?>
-    <h1 class="h2 fw-bold text-navy mb-4"><?= e(t('checkout_title')) ?></h1>
+    <h1 class="h2 fw-bold text-main mb-4"><?= e(t('checkout_title')) ?></h1>
     <?php if ($error): ?>
       <div class="alert alert-danger"><?= e($error) ?></div>
     <?php endif; ?>
     <form method="post" class="row g-4">
       <?= csrfField() ?>
       <div class="col-lg-8">
-        <div class="bg-white border rounded-4 p-4 row g-3">
+        <div class="surface-card rounded-4 p-4 row g-3">
           <div class="col-md-6">
-            <label class="form-label small fw-semibold"><?= e(t('full_name')) ?></label>
+            <label class="form-label small fw-semibold text-light"><?= e(t('full_name')) ?></label>
             <input type="text" name="customer_name" class="form-control" value="<?= e($authUser['full_name'] ?? '') ?>" required>
           </div>
           <div class="col-md-6">
-            <label class="form-label small fw-semibold"><?= e(t('email')) ?></label>
+            <label class="form-label small fw-semibold text-light"><?= e(t('email')) ?></label>
             <input type="email" name="customer_email" class="form-control" value="<?= e($authUser['email'] ?? '') ?>" required>
           </div>
           <div class="col-md-6">
-            <label class="form-label small fw-semibold"><?= e(t('phone')) ?></label>
+            <label class="form-label small fw-semibold text-light"><?= e(t('phone')) ?></label>
             <input type="tel" name="customer_phone" class="form-control" value="<?= e($authUser['phone'] ?? '') ?>" required>
           </div>
           <div class="col-md-6">
-            <label class="form-label small fw-semibold"><?= e(t('city')) ?></label>
+            <label class="form-label small fw-semibold text-light"><?= e(t('city')) ?></label>
             <input type="text" name="shipping_city" class="form-control" required>
           </div>
           <div class="col-md-8">
-            <label class="form-label small fw-semibold"><?= e(t('address')) ?></label>
+            <label class="form-label small fw-semibold text-light"><?= e(t('address')) ?></label>
             <input type="text" name="shipping_address" class="form-control" required>
           </div>
           <div class="col-md-4">
-            <label class="form-label small fw-semibold"><?= e(t('postal_code')) ?></label>
+            <label class="form-label small fw-semibold text-light"><?= e(t('postal_code')) ?></label>
             <input type="text" name="postal_code" class="form-control">
           </div>
           <div class="col-12">
-            <label class="form-label small fw-semibold"><?= e(t('notes')) ?></label>
+            <label class="form-label small fw-semibold text-light"><?= e(t('notes')) ?></label>
             <textarea name="notes" rows="2" class="form-control"></textarea>
           </div>
         </div>
       </div>
       <div class="col-lg-4">
-        <div class="bg-white border rounded-4 p-4">
-          <h2 class="h5 fw-bold text-navy mb-2">Cash on Delivery (COD)</h2>
-          <p class="small text-muted mb-4">Pay in cash upon delivery at your doorstep.</p>
-          <button type="submit" class="btn btn-success w-100 fw-semibold"><?= e(t('place_order')) ?></button>
+        <div class="surface-card rounded-4 p-4">
+          <h2 class="h5 fw-bold text-main mb-2">Cash on Delivery (COD)</h2>
+          <p class="small text-muted-custom mb-4">Pay in cash upon delivery at your doorstep.</p>
+          <button type="submit" class="btn btn-teal w-100"><?= e(t('place_order')) ?></button>
         </div>
       </div>
     </form>

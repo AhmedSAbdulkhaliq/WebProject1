@@ -29,15 +29,15 @@ require_once __DIR__ . '/includes/navbar.php';
 <section class="container py-5">
   <div class="row justify-content-center">
     <div class="col-lg-7">
-      <div class="bg-white border rounded-4 p-4 p-lg-5">
-        <h1 class="h3 fw-bold text-navy mb-3"><?= e(t('contact')) ?></h1>
+      <div class="surface-card rounded-4 p-4 p-lg-5">
+        <h1 class="h3 fw-bold text-main mb-3"><?= e(t('contact')) ?></h1>
         <form method="post">
           <?= csrfField() ?>
-          <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('full_name')) ?></label><input type="text" name="name" class="form-control" required></div>
-          <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('email')) ?></label><input type="email" name="email" class="form-control" required></div>
-          <div class="mb-3"><label class="form-label small fw-semibold">Subject</label><input type="text" name="subject" class="form-control" required></div>
-          <div class="mb-3"><label class="form-label small fw-semibold">Message</label><textarea name="message" rows="4" class="form-control" required></textarea></div>
-          <button type="submit" class="btn btn-navy fw-semibold">Send Message</button>
+          <div class="mb-3"><label class="form-label small fw-semibold text-light"><?= e(t('full_name')) ?></label><input type="text" name="name" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label small fw-semibold text-light"><?= e(t('email')) ?></label><input type="email" name="email" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label small fw-semibold text-light">Subject</label><input type="text" name="subject" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label small fw-semibold text-light">Message</label><textarea name="message" rows="4" class="form-control" required></textarea></div>
+          <button type="submit" class="btn btn-accent fw-semibold">Send Message</button>
         </form>
       </div>
     </div>

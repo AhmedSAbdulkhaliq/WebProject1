@@ -1,35 +1,48 @@
+.dashboard-sidebar {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
 .dashboard-sidebar .nav-link {
-  color: var(--text-primary);
+  color: var(--text-muted);
   border-radius: 0.5rem;
   padding: 0.625rem 0.875rem;
   font-size: 0.9rem;
   font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .dashboard-sidebar .nav-link.active,
 .dashboard-sidebar .nav-link:hover {
-  background-color: var(--brand-navy);
+  background-color: var(--accent-primary);
   color: #FFFFFF;
 }
 
 .sidebar-navy {
-  background-color: var(--brand-navy);
-  color: #FFFFFF;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
 }
 
 .sidebar-navy .nav-link {
-  color: #CBD5E1;
+  color: var(--text-muted);
 }
 
 .sidebar-navy .nav-link.active,
 .sidebar-navy .nav-link:hover {
-  background-color: var(--brand-electric);
+  background-color: var(--accent-primary);
   color: #FFFFFF;
 }
 
 .kpi-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 0.875rem;
   padding: 1.25rem;
+  color: var(--text-main);
+}
+
+.revenue-bar {
+  background: linear-gradient(180deg, #14B8A6 0%, #3B82F6 100%);
 }

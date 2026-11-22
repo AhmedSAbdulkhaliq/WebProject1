@@ -48,25 +48,31 @@ require_once __DIR__ . '/../includes/navbar.php';
     <div class="col-lg-9">
       <div class="row g-4">
         <div class="col-md-6">
-          <form method="post" class="bg-white border rounded-4 p-4">
+          <form method="post" class="surface-card rounded-4 p-4">
             <?= csrfField() ?>
             <input type="hidden" name="save_profile" value="1">
-            <h1 class="h5 fw-bold text-navy mb-3"><?= e(t('profile')) ?></h1>
-            <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('full_name')) ?></label><input type="text" name="full_name" class="form-control" value="<?= e($user['full_name']) ?>" required></div>
-            <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('email')) ?></label><input type="email" class="form-control" value="<?= e($user['email']) ?>" disabled></div>
-            <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('phone')) ?></label><input type="tel" name="phone" class="form-control" value="<?= e($user['phone']) ?>"></div>
-            <button type="submit" class="btn btn-navy"><?= e(t('save_changes')) ?></button>
+            <h1 class="h5 fw-bold text-main mb-3"><?= e(t('profile')) ?></h1>
+            <div class="mb-3"><label class="form-label small fw-semibold text-light"><?= e(t('full_name')) ?></label><input type="text" name="full_name" class="form-control" value="<?= e($user['full_name']) ?>" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold text-light"><?= e(t('email')) ?></label><input type="email" class="form-control" value="<?= e($user['email']) ?>" disabled></div>
+            <div class="mb-3"><label class="form-label small fw-semibold text-light"><?= e(t('phone')) ?></label><input type="tel" name="phone" class="form-control" value="<?= e($user['phone']) ?>"></div>
+            <button type="submit" class="btn btn-accent"><?= e(t('save_changes')) ?></button>
           </form>
         </div>
         <div class="col-md-6">
-          <form method="post" class="bg-white border rounded-4 p-4">
+          <form method="post" class="surface-card rounded-4 p-4">
             <?= csrfField() ?>
             <input type="hidden" name="change_password" value="1">
-            <h2 class="h5 fw-bold text-navy mb-3">Change Password</h2>
-            <div class="mb-3"><label class="form-label small fw-semibold">Current Password</label><input type="password" name="current_password" class="form-control" required></div>
-            <div class="mb-3"><label class="form-label small fw-semibold">New Password</label><input type="password" name="new_password" class="form-control" minlength="8" required></div>
-            <div class="mb-3"><label class="form-label small fw-semibold"><?= e(t('confirm_password')) ?></label><input type="password" name="confirm_password" class="form-control" minlength="8" required></div>
-            <button type="submit" class="btn btn-navy">Update Password</button>
+            <h2 class="h5 fw-bold text-main mb-3">Change Password</h2>
+            <div class="mb-3"><label class="form-label small fw-semibold text-light">Current Password</label><input type="password" name="current_password" class="form-control" required></div>
+            <div class="mb-3">
+              <label for="new_pw_field" class="form-label small fw-semibold text-light">New Password</label>
+              <div class="input-group">
+                <input type="password" id="new_pw_field" name="new_password" class="form-control" minlength="8" required>
+                <button class="btn btn-outline-secondary" type="button" data-toggle-password="new_pw_field" aria-label="Show new password"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="mb-3"><label class="form-label small fw-semibold text-light"><?= e(t('confirm_password')) ?></label><input type="password" name="confirm_password" class="form-control" minlength="8" required></div>
+            <button type="submit" class="btn btn-accent">Update Password</button>
           </form>
         </div>
       </div>

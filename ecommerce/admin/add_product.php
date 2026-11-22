@@ -49,22 +49,22 @@ require_once __DIR__ . '/../includes/navbar.php';
   <div class="row g-4">
     <div class="col-lg-3"><?php require __DIR__ . '/../includes/sidebar.php'; ?></div>
     <div class="col-lg-9">
-      <div class="bg-white border rounded-4 p-4">
-        <h1 class="h4 fw-bold text-navy mb-4"><?= e(t('add_product')) ?></h1>
+      <div class="surface-card rounded-4 p-4">
+        <h1 class="h4 fw-bold text-main mb-4"><?= e(t('add_product')) ?></h1>
         <?php if ($error): ?><div class="alert alert-danger small"><?= e($error) ?></div><?php endif; ?>
         <form method="post" enctype="multipart/form-data" class="row g-3">
           <?= csrfField() ?>
-          <div class="col-md-6"><label class="form-label small fw-semibold">Name (EN)</label><input type="text" name="name_en" class="form-control" required></div>
-          <div class="col-md-6"><label class="form-label small fw-semibold">Name (AR)</label><input type="text" name="name_ar" class="form-control"></div>
-          <div class="col-md-4"><label class="form-label small fw-semibold">SKU</label><input type="text" name="sku" class="form-control"></div>
-          <div class="col-md-4"><label class="form-label small fw-semibold">Price ($)</label><input type="number" step="0.01" name="price" class="form-control" required></div>
-          <div class="col-md-4"><label class="form-label small fw-semibold">Stock</label><input type="number" name="stock" class="form-control" value="10" required></div>
-          <div class="col-md-6"><label class="form-label small fw-semibold">Category</label><select name="category_id" class="form-select"><?php foreach ($categories as $c): ?><option value="<?= (int)$c['id'] ?>"><?= e($c['name_en']) ?></option><?php endforeach; ?></select></div>
-          <div class="col-md-6"><label class="form-label small fw-semibold">Product Image (JPG/PNG/WebP)</label><input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/webp"></div>
-          <div class="col-md-6"><label class="form-label small fw-semibold">Description (EN)</label><textarea name="description_en" rows="3" class="form-control"></textarea></div>
-          <div class="col-md-6"><label class="form-label small fw-semibold">Description (AR)</label><textarea name="description_ar" rows="3" class="form-control"></textarea></div>
-          <div class="col-12"><div class="form-check"><input type="checkbox" name="is_featured" id="feat" class="form-check-input"><label for="feat" class="form-check-label small">Featured Product</label></div></div>
-          <div class="col-12"><button type="submit" class="btn btn-navy"><?= e(t('add_product')) ?></button></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold text-light">Name (EN)</label><input type="text" name="name_en" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold text-light">Name (AR)</label><input type="text" name="name_ar" class="form-control"></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold text-light">SKU</label><input type="text" name="sku" class="form-control font-mono"></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold text-light">Price ($)</label><input type="number" step="0.01" name="price" class="form-control font-mono" required></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold text-light">Stock</label><input type="number" name="stock" class="form-control font-mono" value="10" required></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold text-light">Category</label><select name="category_id" class="form-select"><?php foreach ($categories as $c): ?><option value="<?= (int)$c['id'] ?>"><?= e($c['name_en']) ?></option><?php endforeach; ?></select></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold text-light">Product Image (JPG/PNG/WebP)</label><input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/webp"></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold text-light">Description (EN)</label><textarea name="description_en" rows="3" class="form-control"></textarea></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold text-light">Description (AR)</label><textarea name="description_ar" rows="3" class="form-control"></textarea></div>
+          <div class="col-12"><div class="form-check"><input type="checkbox" name="is_featured" id="feat" class="form-check-input"><label for="feat" class="form-check-label small text-light">Featured Product</label></div></div>
+          <div class="col-12"><button type="submit" class="btn btn-accent"><?= e(t('add_product')) ?></button></div>
         </form>
       </div>
     </div>

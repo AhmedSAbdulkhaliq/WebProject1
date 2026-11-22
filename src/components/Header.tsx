@@ -47,26 +47,26 @@ export function Header({
 
   return (
     <>
-      {/* Slim Utility Bar (<= 36px) */}
-      <div className="bg-[#0A192F] text-slate-200 border-b border-slate-800 text-xs">
+      {/* Slim Utility Bar */}
+      <div className="bg-[#0B1020] text-[#94A3B8] border-b border-slate-800/80 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4">
-          <p className="truncate text-slate-300">{t.freeShippingNote}</p>
+          <p className="truncate text-[#94A3B8]">{t.freeShippingNote}</p>
           <div className="flex items-center gap-4 shrink-0">
             <button
               type="button"
               onClick={onToggleLanguage}
-              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-400 rounded"
+              className="inline-flex items-center gap-1.5 text-[#F8FAFC] hover:text-[#14B8A6] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#3B82F6] rounded"
             >
-              <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 text-[#3B82F6]" aria-hidden="true" />
               <span>{t.switchLang}</span>
             </button>
-            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span className="text-slate-700" aria-hidden="true">·</span>
             {currentUser ? (
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => go(currentUser.role === 'admin' ? 'admin' : 'customer')}
-                  className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 text-[#14B8A6] hover:text-teal-300 font-medium whitespace-nowrap shrink-0"
                 >
                   <UserIcon className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{currentUser.role === 'admin' ? t.navAdmin : t.navAccount}</span>
@@ -74,7 +74,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={onLogout}
-                  className="text-slate-300 hover:text-white whitespace-nowrap shrink-0"
+                  className="text-[#94A3B8] hover:text-[#F8FAFC] whitespace-nowrap shrink-0"
                 >
                   {t.navLogout}
                 </button>
@@ -84,14 +84,14 @@ export function Header({
                 <button
                   type="button"
                   onClick={() => go('login')}
-                  className="text-slate-200 hover:text-white whitespace-nowrap shrink-0"
+                  className="text-[#F8FAFC] hover:text-[#3B82F6] transition-colors whitespace-nowrap shrink-0"
                 >
                   {t.navLogin}
                 </button>
                 <button
                   type="button"
                   onClick={() => go('signup')}
-                  className="hidden sm:inline text-emerald-400 hover:text-emerald-300 font-medium whitespace-nowrap shrink-0"
+                  className="hidden sm:inline text-[#14B8A6] hover:text-teal-300 font-medium whitespace-nowrap shrink-0"
                 >
                   {t.navSignup}
                 </button>
@@ -101,8 +101,8 @@ export function Header({
         </div>
       </div>
 
-      {/* Main Sticky Header — Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      {/* Main Sticky Glassmorphism Header — Strict 3-Zone Top Bar Contract */}
+      <header className="sticky top-0 z-40 glass-nav border-b border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-Element Wordmark */}
           <a
@@ -111,7 +111,7 @@ export function Header({
               e.preventDefault();
               go('home');
             }}
-            className="font-display text-xl font-bold tracking-tight text-[#0A192F] whitespace-nowrap shrink-0"
+            className="font-display text-xl font-bold tracking-tight text-[#F8FAFC] hover:text-[#3B82F6] transition-colors whitespace-nowrap shrink-0"
           >
             {t.brand}
           </a>
@@ -119,7 +119,7 @@ export function Header({
           {/* Zone 2: 4 Single-Line Navigation Links */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#94A3B8]"
           >
             {(
               [
@@ -146,8 +146,8 @@ export function Header({
                 onClick={() => go(viewKey)}
                 className={`py-1 whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                   currentView === viewKey
-                    ? 'border-blue-600 text-[#0A192F] font-semibold'
-                    : 'border-transparent hover:text-[#0A192F] hover:border-slate-300'
+                    ? 'border-[#3B82F6] text-[#F8FAFC] font-semibold'
+                    : 'border-transparent hover:text-[#F8FAFC] hover:border-slate-600'
                 }`}
               >
                 {label}
@@ -161,11 +161,11 @@ export function Header({
               type="button"
               onClick={onOpenCartDrawer}
               aria-label={`${t.navBag} (${cartCount})`}
-              className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-[#0A192F] text-white text-sm font-semibold hover:bg-blue-600 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-[#3B82F6] hover:bg-blue-500 text-white text-sm font-semibold btn-glow whitespace-nowrap shrink-0"
             >
               <ShoppingBag className="w-4 h-4" aria-hidden="true" />
               <span>{t.navBag}</span>
-              <span className="font-mono-num text-xs bg-emerald-500 text-[#0A192F] font-bold px-1.5 py-0.5 rounded">
+              <span className="font-mono-num text-xs bg-[#0B1020] text-[#14B8A6] font-bold px-1.5 py-0.5 rounded">
                 {cartCount}
               </span>
             </button>
@@ -175,7 +175,7 @@ export function Header({
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-700 bg-[#141C2F] text-[#F8FAFC] hover:border-[#3B82F6]"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -184,32 +184,32 @@ export function Header({
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+          <div className="md:hidden border-t border-slate-800 bg-[#10182A] px-4 py-4 space-y-2 page-fade">
             <button
               type="button"
               onClick={() => go('home')}
-              className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100"
+              className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-[#F8FAFC] hover:bg-[#141C2F]"
             >
               {t.navHome}
             </button>
             <button
               type="button"
               onClick={() => go('shop')}
-              className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100"
+              className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-[#F8FAFC] hover:bg-[#141C2F]"
             >
               {t.navShop}
             </button>
             <button
               type="button"
               onClick={() => go('cart')}
-              className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100"
+              className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-[#F8FAFC] hover:bg-[#141C2F]"
             >
               {t.cartTitle} ({cartCount})
             </button>
             <button
               type="button"
               onClick={() => go('contact')}
-              className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100"
+              className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-[#F8FAFC] hover:bg-[#141C2F]"
             >
               {t.navContact}
             </button>
@@ -218,7 +218,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={() => go(currentUser.role === 'admin' ? 'admin' : 'customer')}
-                  className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-700 hover:bg-blue-50"
+                  className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-semibold text-[#14B8A6] hover:bg-[#141C2F]"
                 >
                   {currentUser.role === 'admin' ? t.navAdmin : t.navAccount}
                 </button>
@@ -228,7 +228,7 @@ export function Header({
                     setMobileOpen(false);
                     onLogout();
                   }}
-                  className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50"
+                  className="block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-rose-400 hover:bg-[#141C2F]"
                 >
                   {t.navLogout}
                 </button>
@@ -238,14 +238,14 @@ export function Header({
                 <button
                   type="button"
                   onClick={() => go('login')}
-                  className="flex-1 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-800"
+                  className="flex-1 py-2.5 rounded-lg border border-slate-700 bg-[#141C2F] text-sm font-semibold text-[#F8FAFC]"
                 >
                   {t.navLogin}
                 </button>
                 <button
                   type="button"
                   onClick={() => go('signup')}
-                  className="flex-1 py-2.5 rounded-lg bg-[#0A192F] text-sm font-semibold text-white"
+                  className="flex-1 py-2.5 rounded-lg bg-[#3B82F6] text-sm font-semibold text-white"
                 >
                   {t.navSignup}
                 </button>

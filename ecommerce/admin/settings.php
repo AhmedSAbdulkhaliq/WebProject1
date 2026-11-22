@@ -34,17 +34,17 @@ require_once __DIR__ . '/../includes/navbar.php';
   <div class="row g-4">
     <div class="col-lg-3"><?php require __DIR__ . '/../includes/sidebar.php'; ?></div>
     <div class="col-lg-9">
-      <form method="post" class="bg-white border rounded-4 p-4 row g-3">
+      <form method="post" class="surface-card rounded-4 p-4 row g-3">
         <?= csrfField() ?>
-        <h1 class="h4 fw-bold text-navy mb-2"><?= e(t('settings')) ?></h1>
-        <div class="col-md-6"><label class="form-label small fw-semibold">Store Name (EN)</label><input type="text" name="store_name_en" class="form-control" value="<?= e($settings['store_name_en']) ?>"></div>
-        <div class="col-md-6"><label class="form-label small fw-semibold">Store Name (AR)</label><input type="text" name="store_name_ar" class="form-control" value="<?= e($settings['store_name_ar']) ?>"></div>
-        <div class="col-md-6"><label class="form-label small fw-semibold">Support Email</label><input type="email" name="support_email" class="form-control" value="<?= e($settings['support_email']) ?>"></div>
-        <div class="col-md-6"><label class="form-label small fw-semibold">Support Phone</label><input type="text" name="support_phone" class="form-control" value="<?= e($settings['support_phone']) ?>"></div>
-        <div class="col-md-4"><label class="form-label small fw-semibold">Free Shipping Threshold ($)</label><input type="number" step="0.01" name="free_shipping_threshold" class="form-control font-mono" value="<?= e((string)$settings['free_shipping_threshold']) ?>"></div>
-        <div class="col-md-4"><label class="form-label small fw-semibold">Flat Shipping Fee ($)</label><input type="number" step="0.01" name="flat_shipping_fee" class="form-control font-mono" value="<?= e((string)$settings['flat_shipping_fee']) ?>"></div>
-        <div class="col-md-4"><label class="form-label small fw-semibold">Low Stock Threshold</label><input type="number" name="low_stock_threshold" class="form-control font-mono" value="<?= (int)$settings['low_stock_threshold'] ?>"></div>
-        <div class="col-12"><button type="submit" class="btn btn-navy"><?= e(t('save_changes')) ?></button></div>
+        <h1 class="h4 fw-bold text-main mb-2"><?= e(t('settings')) ?></h1>
+        <div class="col-md-6"><label class="form-label small fw-semibold text-light">Store Name (EN)</label><input type="text" name="store_name_en" class="form-control" value="<?= e($settings['store_name_en']) ?>"></div>
+        <div class="col-md-6"><label class="form-label small fw-semibold text-light">Store Name (AR)</label><input type="text" name="store_name_ar" class="form-control" value="<?= e($settings['store_name_ar']) ?>"></div>
+        <div class="col-md-6"><label class="form-label small fw-semibold text-light">Support Email</label><input type="email" name="support_email" class="form-control" value="<?= e($settings['support_email']) ?>"></div>
+        <div class="col-md-6"><label class="form-label small fw-semibold text-light">Support Phone</label><input type="text" name="support_phone" class="form-control" value="<?= e($settings['support_phone']) ?>"></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold text-light">Free Shipping Threshold ($)</label><input type="number" step="0.01" name="free_shipping_threshold" class="form-control font-mono" value="<?= e((string)$settings['free_shipping_threshold']) ?>"></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold text-light">Flat Shipping Fee ($)</label><input type="number" step="0.01" name="flat_shipping_fee" class="form-control font-mono" value="<?= e((string)$settings['flat_shipping_fee']) ?>"></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold text-light">Low Stock Threshold</label><input type="number" name="low_stock_threshold" class="form-control font-mono" value="<?= (int)$settings['low_stock_threshold'] ?>"></div>
+        <div class="col-12"><button type="submit" class="btn btn-accent"><?= e(t('save_changes')) ?></button></div>
       </form>
     </div>
   </div>

@@ -4,7 +4,7 @@ $pageTitle = $pageTitle ?? APP_NAME;
 $isRtl = TEXT_DIR === 'rtl';
 ?>
 <!doctype html>
-<html lang="<?= e(CURRENT_LANG) ?>" dir="<?= e(TEXT_DIR) ?>">
+<html lang="<?= e(CURRENT_LANG) ?>" dir="<?= e(TEXT_DIR) ?>" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +24,7 @@ $isRtl = TEXT_DIR === 'rtl';
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/admin.css">
   <?php endif; ?>
 </head>
-<body class="bg-light text-dark d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100">
   <div class="page-loader" id="pageLoader" aria-hidden="true">
     <div class="spinner-border text-primary" role="status"></div>
   </div>

@@ -44,18 +44,18 @@ require_once __DIR__ . '/../includes/navbar.php';
   <div class="row g-4">
     <div class="col-lg-3"><?php require __DIR__ . '/../includes/sidebar.php'; ?></div>
     <div class="col-lg-9">
-      <h1 class="h3 fw-bold text-navy mb-4"><?= e(t('categories')) ?></h1>
-      <form method="post" class="bg-white border rounded-4 p-4 row g-3 align-items-end mb-4">
+      <h1 class="h3 fw-bold text-main mb-4"><?= e(t('categories')) ?></h1>
+      <form method="post" class="surface-card rounded-4 p-4 row g-3 align-items-end mb-4">
         <?= csrfField() ?>
         <input type="hidden" name="add_category" value="1">
-        <div class="col-md-5"><label class="form-label small fw-semibold">Name (EN)</label><input type="text" name="name_en" class="form-control" required></div>
-        <div class="col-md-5"><label class="form-label small fw-semibold">Name (AR)</label><input type="text" name="name_ar" class="form-control"></div>
-        <div class="col-md-2"><button type="submit" class="btn btn-navy w-100">Add</button></div>
+        <div class="col-md-5"><label class="form-label small fw-semibold text-light">Name (EN)</label><input type="text" name="name_en" class="form-control" required></div>
+        <div class="col-md-5"><label class="form-label small fw-semibold text-light">Name (AR)</label><input type="text" name="name_ar" class="form-control"></div>
+        <div class="col-md-2"><button type="submit" class="btn btn-accent w-100">Add</button></div>
       </form>
-      <div class="bg-white border rounded-4 p-4">
+      <div class="surface-card rounded-4 p-4">
         <?php foreach ($categories as $c): ?>
-          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-            <div><strong><?= e($c['name_en']) ?></strong> <span class="text-muted small">· <?= e($c['name_ar']) ?></span></div>
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary border-opacity-25">
+            <div><strong class="text-main"><?= e($c['name_en']) ?></strong> <span class="text-muted-custom small">· <?= e($c['name_ar']) ?></span></div>
             <form method="post" class="d-inline">
               <?= csrfField() ?>
               <input type="hidden" name="delete_id" value="<?= (int)$c['id'] ?>">

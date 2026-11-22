@@ -53,10 +53,10 @@ export function ShopPage({
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-6">
         <div>
-          <h1 className="font-display text-3xl font-bold text-[#0A192F]">{t.shopTitle}</h1>
-          <p className="text-sm text-slate-600 mt-1 font-mono-num">
+          <h1 className="font-display text-3xl font-bold text-[#F8FAFC]">{t.shopTitle}</h1>
+          <p className="text-sm text-[#94A3B8] mt-1 font-mono-num">
             {filtered.length} {lang === 'ar' ? 'منتج متاح' : 'instruments'}
           </p>
         </div>
@@ -64,7 +64,7 @@ export function ShopPage({
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 sm:w-64">
             <Search
-              className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3"
+              className="w-4 h-4 text-[#94A3B8] absolute top-1/2 -translate-y-1/2 start-3"
               aria-hidden="true"
             />
             <label htmlFor="shop-search" className="sr-only">
@@ -76,7 +76,7 @@ export function ShopPage({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="w-full ps-9 pe-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-blue-600"
+              className="w-full ps-9 pe-3 py-2.5 rounded-lg border border-slate-700 bg-[#10182A] text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20"
             />
           </div>
 
@@ -87,7 +87,7 @@ export function ShopPage({
             id="shop-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as ProductFilterOptions['sortBy'])}
-            className="px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-blue-600"
+            className="px-3 py-2.5 rounded-lg border border-slate-700 bg-[#10182A] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
           >
             <option value="popular">{t.sortPopular}</option>
             <option value="price_asc">{t.sortPriceAsc}</option>
@@ -105,8 +105,8 @@ export function ShopPage({
             onClick={() => setCategoryId(null)}
             className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
               categoryId === null
-                ? 'bg-[#0A192F] text-white'
-                : 'bg-white border border-slate-200 text-slate-700 hover:border-slate-400'
+                ? 'bg-[#3B82F6] text-white shadow-sm'
+                : 'bg-[#141C2F] border border-slate-800 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-slate-600'
             }`}
           >
             {t.allCategories}
@@ -118,8 +118,8 @@ export function ShopPage({
               onClick={() => setCategoryId(cat.id)}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
                 categoryId === cat.id
-                  ? 'bg-[#0A192F] text-white'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:border-slate-400'
+                  ? 'bg-[#3B82F6] text-white shadow-sm'
+                  : 'bg-[#141C2F] border border-slate-800 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-slate-600'
               }`}
             >
               {lang === 'ar' ? cat.nameAr : cat.nameEn}
@@ -138,9 +138,9 @@ export function ShopPage({
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             placeholder={t.minPrice}
-            className="w-24 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono-num"
+            className="w-24 px-3 py-2 rounded-lg border border-slate-700 bg-[#10182A] text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] font-mono-num focus:outline-none focus:border-[#3B82F6]"
           />
-          <span className="text-slate-400">–</span>
+          <span className="text-[#94A3B8]">–</span>
           <label htmlFor="max-price" className="sr-only">
             {t.maxPrice}
           </label>
@@ -151,13 +151,13 @@ export function ShopPage({
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             placeholder={t.maxPrice}
-            className="w-24 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono-num"
+            className="w-24 px-3 py-2 rounded-lg border border-slate-700 bg-[#10182A] text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] font-mono-num focus:outline-none focus:border-[#3B82F6]"
           />
           {(search || categoryId !== null || minPrice || maxPrice) && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#141C2F]"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.clearFilters}</span>
@@ -168,8 +168,8 @@ export function ShopPage({
 
       {/* Product Grid */}
       {filtered.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-12 text-center space-y-4">
-          <p className="text-slate-600 text-sm">
+        <div className="bg-[#141C2F] border border-slate-800 rounded-xl p-12 text-center space-y-4">
+          <p className="text-[#94A3B8] text-sm">
             {lang === 'ar'
               ? 'لا توجد منتجات مطابقة لخيارات البحث الحالية.'
               : 'No instruments match your current filters.'}
@@ -177,7 +177,7 @@ export function ShopPage({
           <button
             type="button"
             onClick={resetFilters}
-            className="px-5 py-2.5 rounded-lg bg-[#0A192F] text-white text-sm font-semibold"
+            className="px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-blue-500 text-white text-sm font-semibold btn-glow"
           >
             {t.clearFilters}
           </button>

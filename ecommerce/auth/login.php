@@ -51,35 +51,43 @@ $pageTitle = t('login');
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/navbar.php';
 ?>
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-      <div class="card border shadow-sm rounded-4 p-4">
-        <h1 class="h4 fw-bold text-navy mb-3"><?= e(t('login')) ?></h1>
-        <?php if ($error): ?>
-          <div class="alert alert-danger small"><?= e($error) ?></div>
-        <?php endif; ?>
-        <form method="post" novalidate>
-          <?= csrfField() ?>
-          <div class="mb-3">
-            <label for="email" class="form-label small fw-semibold"><?= e(t('email')) ?></label>
-            <input type="email" class="form-control" id="email" name="email" required>
+<section class="hero-atmosphere py-5">
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="glass-card rounded-4 p-4 p-sm-5">
+          <div class="small fw-semibold text-emerald mb-1"><i class="bi bi-lock me-1"></i><?= e(t('brand')) ?></div>
+          <h1 class="h4 fw-bold text-main mb-3"><?= e(t('login')) ?></h1>
+          <?php if ($error): ?>
+            <div class="alert alert-danger small"><?= e($error) ?></div>
+          <?php endif; ?>
+          <form method="post" novalidate>
+            <?= csrfField() ?>
+            <div class="mb-3">
+              <label for="email" class="form-label small fw-semibold text-light"><?= e(t('email')) ?></label>
+              <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label small fw-semibold text-light"><?= e(t('password')) ?></label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="password" name="password" required>
+                <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Show password">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="remember" name="remember">
+              <label class="form-check-label small text-muted-custom" for="remember"><?= e(t('remember_me')) ?></label>
+            </div>
+            <button type="submit" class="btn btn-accent w-100 fw-semibold"><?= e(t('login')) ?></button>
+          </form>
+          <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 text-center small">
+            <a href="<?= BASE_URL ?>/auth/signup.php" class="text-decoration-none text-accent fw-semibold"><?= e(t('signup')) ?></a>
           </div>
-          <div class="mb-3">
-            <label for="password" class="form-label small fw-semibold"><?= e(t('password')) ?></label>
-            <input type="password" class="form-control" id="password" name="password" required>
-          </div>
-          <div class="form-check mb-3">
-            <input class="form-check-input" type="checkbox" id="remember" name="remember">
-            <label class="form-check-label small" for="remember"><?= e(t('remember_me')) ?></label>
-          </div>
-          <button type="submit" class="btn btn-navy w-100 fw-semibold"><?= e(t('login')) ?></button>
-        </form>
-        <div class="mt-3 text-center small">
-          <a href="<?= BASE_URL ?>/auth/signup.php" class="text-decoration-none"><?= e(t('signup')) ?></a>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

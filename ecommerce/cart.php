@@ -64,19 +64,19 @@ require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
 ?>
 <section class="container py-5">
-  <h1 class="h2 fw-bold text-navy mb-4"><?= e(t('shopping_bag')) ?></h1>
+  <h1 class="h2 fw-bold text-main mb-4"><?= e(t('shopping_bag')) ?></h1>
   <?php if (empty($items)): ?>
-    <div class="bg-white border rounded-4 p-5 text-center">
-      <p class="text-muted mb-3"><?= e(t('empty_bag')) ?></p>
-      <a href="<?= BASE_URL ?>/shop.php" class="btn btn-navy"><?= e(t('shop')) ?></a>
+    <div class="surface-card rounded-4 p-5 text-center">
+      <p class="text-muted-custom mb-3"><?= e(t('empty_bag')) ?></p>
+      <a href="<?= BASE_URL ?>/shop.php" class="btn btn-accent"><?= e(t('shop')) ?></a>
     </div>
   <?php else: ?>
     <div class="row g-4">
       <div class="col-lg-8">
-        <div class="bg-white border rounded-4 p-4 table-responsive">
+        <div class="surface-card rounded-4 p-4 table-responsive">
           <table class="table align-middle table-responsive-stack mb-0">
             <thead>
-              <tr class="small text-muted">
+              <tr class="small text-muted-custom">
                 <th>Product</th>
                 <th>Price</th>
                 <th>Qty</th>
@@ -87,7 +87,7 @@ require_once __DIR__ . '/includes/navbar.php';
             <tbody>
               <?php foreach ($items as $entry): $p = $entry['product']; ?>
                 <tr>
-                  <td data-label="Product" class="fw-semibold"><?= e(localizedField($p, 'name')) ?></td>
+                  <td data-label="Product" class="fw-semibold text-main"><?= e(localizedField($p, 'name')) ?></td>
                   <td data-label="Price" class="font-mono">$<?= number_format((float)$p['price'], 2) ?></td>
                   <td data-label="Qty">
                     <form method="post" class="d-inline-flex gap-1">
@@ -95,10 +95,10 @@ require_once __DIR__ . '/includes/navbar.php';
                       <input type="hidden" name="action" value="update">
                       <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
                       <input type="number" name="quantity" value="<?= (int)$entry['qty'] ?>" min="1" max="<?= (int)$p['stock'] ?>" class="form-control form-control-sm font-mono" style="width:75px">
-                      <button type="submit" class="btn btn-sm btn-outline-secondary">Update</button>
+                      <button type="submit" class="btn btn-sm btn-outline-light">Update</button>
                     </form>
                   </td>
-                  <td data-label="Total" class="text-end font-mono fw-semibold">$<?= number_format($entry['line_total'], 2) ?></td>
+                  <td data-label="Total" class="text-end font-mono fw-semibold text-emerald">$<?= number_format($entry['line_total'], 2) ?></td>
                   <td class="text-end">
                     <form method="post" class="d-inline">
                       <?= csrfField() ?>
@@ -114,12 +114,12 @@ require_once __DIR__ . '/includes/navbar.php';
         </div>
       </div>
       <div class="col-lg-4">
-        <div class="bg-white border rounded-4 p-4">
-          <h2 class="h5 fw-bold text-navy mb-3">Summary</h2>
-          <div class="d-flex justify-content-between small mb-2"><span><?= e(t('subtotal')) ?></span><span class="font-mono">$<?= number_format($subtotal, 2) ?></span></div>
-          <div class="d-flex justify-content-between small mb-3"><span><?= e(t('shipping')) ?></span><span class="font-mono"><?= $shipping === 0.0 ? e(t('free')) : '$' . number_format($shipping, 2) ?></span></div>
-          <div class="d-flex justify-content-between fw-bold border-top pt-3 mb-4"><span><?= e(t('total')) ?></span><span class="font-mono">$<?= number_format($total, 2) ?></span></div>
-          <a href="<?= BASE_URL ?>/checkout.php" class="btn btn-success w-100 fw-semibold"><?= e(t('proceed_checkout')) ?></a>
+        <div class="surface-card rounded-4 p-4">
+          <h2 class="h5 fw-bold text-main mb-3">Summary</h2>
+          <div class="d-flex justify-content-between small text-muted-custom mb-2"><span><?= e(t('subtotal')) ?></span><span class="font-mono text-main">$<?= number_format($subtotal, 2) ?></span></div>
+          <div class="d-flex justify-content-between small text-muted-custom mb-3"><span><?= e(t('shipping')) ?></span><span class="font-mono text-emerald"><?= $shipping === 0.0 ? e(t('free')) : '$' . number_format($shipping, 2) ?></span></div>
+          <div class="d-flex justify-content-between fw-bold border-top border-secondary border-opacity-25 pt-3 mb-4 text-main"><span><?= e(t('total')) ?></span><span class="font-mono">$<?= number_format($total, 2) ?></span></div>
+          <a href="<?= BASE_URL ?>/checkout.php" class="btn btn-teal w-100"><?= e(t('proceed_checkout')) ?></a>
         </div>
       </div>
     </div>
