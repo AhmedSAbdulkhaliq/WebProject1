@@ -1,0 +1,210 @@
+/* ============================================================
+   VESPERA COMMERCE — Dashboard Shell (Admin & Customer)
+   ============================================================ */
+
+.dash-shell {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  min-height: calc(100vh - var(--nav-h));
+  background: var(--bg);
+}
+
+.dash-sidebar {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-5) var(--sp-4);
+  background: linear-gradient(180deg, #08111f, #060d19);
+  border-inline-end: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 900;
+}
+
+.dash-brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 0 .5rem var(--sp-4);
+  margin-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--white);
+}
+.dash-brand:hover { color: var(--white); }
+
+.dash-nav { display: flex; flex-direction: column; gap: 4px; }
+.dash-nav-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--text-dim);
+  padding: var(--sp-3) .75rem .45rem;
+}
+html[dir="rtl"] .dash-nav-label { letter-spacing: 0; }
+
+.dash-nav a {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .68rem .85rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: var(--r-sm);
+  transition: all var(--t-fast) var(--ease);
+  position: relative;
+}
+.dash-nav a i { font-size: 1.05rem; width: 20px; text-align: center; flex-shrink: 0; }
+.dash-nav a:hover { color: var(--white); background: rgba(148, 163, 184, .07); }
+.dash-nav a.active {
+  color: var(--white);
+  background: linear-gradient(90deg, rgba(59, 130, 246, .18), rgba(59, 130, 246, .04));
+  font-weight: 600;
+}
+.dash-nav a.active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--blue-400), var(--emerald-400));
+}
+.dash-nav a .nav-badge {
+  margin-inline-start: auto;
+  font-size: 10px;
+  font-weight: 800;
+  padding: .1rem .45rem;
+  border-radius: var(--r-pill);
+  background: rgba(16, 185, 129, .18);
+  color: var(--emerald-300);
+}
+
+.dash-sidebar-foot { margin-top: auto; padding-top: var(--sp-5); }
+
+.dash-main { min-width: 0; display: flex; flex-direction: column; }
+
+.dash-topbar {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  min-height: 68px;
+  background: rgba(5, 10, 22, .85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.dash-topbar h1 { font-size: var(--fs-lg); margin: 0; }
+.dash-topbar .sub { font-size: var(--fs-xs); color: var(--text-dim); }
+.dash-topbar-actions { margin-inline-start: auto; display: flex; align-items: center; gap: var(--sp-2); }
+
+.dash-content { padding: var(--sp-5); flex: 1; }
+
+.dash-toggle {
+  display: none;
+  width: 40px; height: 40px;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+/* Stat cards */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+
+.stat-card {
+  position: relative;
+  padding: var(--sp-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: all var(--t-base) var(--ease);
+}
+.stat-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: -40px; inset-inline-end: -40px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, .16), transparent 70%);
+}
+.stat-card.emerald::after { background: radial-gradient(circle, rgba(16, 185, 129, .18), transparent 70%); }
+.stat-card.amber::after { background: radial-gradient(circle, rgba(245, 158, 11, .16), transparent 70%); }
+.stat-card.red::after { background: radial-gradient(circle, rgba(239, 68, 68, .16), transparent 70%); }
+
+.stat-icon {
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  font-size: 1.2rem;
+  margin-bottom: var(--sp-3);
+  color: var(--blue-300);
+  background: rgba(59, 130, 246, .12);
+  border: 1px solid rgba(59, 130, 246, .2);
+}
+.stat-card.emerald .stat-icon { color: var(--emerald-400); background: rgba(16, 185, 129, .12); border-color: rgba(16, 185, 129, .2); }
+.stat-card.amber .stat-icon { color: #fbbf24; background: rgba(245, 158, 11, .12); border-color: rgba(245, 158, 11, .2); }
+.stat-card.red .stat-icon { color: #f87171; background: rgba(239, 68, 68, .12); border-color: rgba(239, 68, 68, .2); }
+
+.stat-label { font-size: var(--fs-xs); color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem; }
+html[dir="rtl"] .stat-label { letter-spacing: 0; }
+.stat-value { font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 800; color: var(--white); letter-spacing: -.02em; line-height: 1.2; }
+
+/* Panels */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-bottom: var(--sp-4);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.panel-head h3 { font-size: var(--fs-base); margin: 0; }
+.panel-head p { font-size: var(--fs-xs); color: var(--text-dim); margin: .15rem 0 0; }
+.panel-body { padding: var(--sp-5); }
+.panel-body.flush { padding: 0; }
+
+.dash-grid-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--sp-4); align-items: start; margin-bottom: var(--sp-4); }
+
+.revenue-bar {
+  background: linear-gradient(180deg, var(--emerald-400) 0%, var(--blue-500) 100%);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, .2);
+}
+
+.dash-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  background: rgba(2, 6, 23, .7);
+  backdrop-filter: blur(4px);
+}
+.dash-backdrop.open { display: block; }
